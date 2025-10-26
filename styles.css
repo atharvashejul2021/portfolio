@@ -860,6 +860,131 @@ html {
   }
 }
 
+/* Responsive adjustments for mobile */
+img, svg {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Hero: smaller text on phones */
+section.container.text-center h1.display-4 {
+  font-size: 2rem;
+  line-height: 1.1;
+}
+@media (min-width: 768px) {
+  section.container.text-center h1.display-4 {
+    font-size: 3.2rem;
+  }
+}
+
+/* About image / text sizing */
+#about-img {
+  width: 220px;
+  height: 220px;
+}
+#about-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+@media (max-width: 640px) {
+  #about-img {
+    width: 140px;
+    height: 140px;
+    margin: 0 auto;
+  }
+  #about-text {
+    padding: 0 1rem;
+  }
+  .container.text-center {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+}
+
+/* Force grid sections to 1 column on small screens */
+.reveal-section {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.75rem;
+}
+@media (max-width: 640px) {
+  .reveal-section {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Projects grid: single column on phones, two on md+ */
+#projects .grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+@media (min-width: 768px) {
+  #projects .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Timeline / Journey: make cards full width on small screens */
+/* Many elements use utility classes like md:w-1/2; force them full width on small screens */
+[class*="md:w-1/2"] {
+  width: 50%;
+}
+@media (max-width: 767px) {
+  [class*="md:w-1/2"] {
+    width: 100% !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+  /* hide decorative vertical line / dots on small screens */
+  [class*="left-1/2"] {
+    display: none !important;
+  }
+}
+
+/* Reduce big spacings for mobile */
+section {
+  padding-top: 2.5rem;
+  padding-bottom: 2.5rem;
+}
+@media (min-width: 1024px) {
+  section {
+    padding-top: 5rem;
+    padding-bottom: 5rem;
+  }
+}
+
+/* Hide or minimize large fixed elements on mobile */
+#scroll-bar {
+  display: none; /* keep hidden on phones */
+}
+@media (min-width: 640px) {
+  #scroll-bar {
+    display: block;
+  }
+}
+
+/* Small tweak for social icons / download controls to wrap on small screens */
+ul.example-2 {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.download-container {
+  display: flex;
+  justify-content: center;
+}
+
+/* Optional: slightly smaller fonts on small devices */
+@media (max-width: 640px) {
+  body, p, .lead, .text-lg {
+    font-size: 14px;
+  }
+}
+
 /* Form validation styles */
 .validation-error {
   animation: slideIn 0.3s ease-out;
